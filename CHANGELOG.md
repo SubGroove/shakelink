@@ -2,7 +2,9 @@
 
 Notable changes to shakelink are listed here, newest first. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Unreleased
+## [Unreleased]
+
+## [v1.0] (2026-12-28)
 
 ### Added
 
@@ -18,3 +20,6 @@ Notable changes to shakelink are listed here, newest first. The format is based 
 
 - SeedLink v3, time windows, authentication, TLS and WebSocket are not supported.
 - Sample rates other than 50 and 100 Hz are not supported.
+
+[Unreleased]: https://github.com/SubGroove/shakelink/compare/v1.0...HEAD
+[v1.0]: https://github.com/SubGroove/shakelink/releases/tag/v1.0
