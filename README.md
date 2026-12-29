@@ -70,11 +70,19 @@ It now starts automatically at boot.
 
 ### 4. Send datacast to it
 
-1. Find the Shake's IP address by running `hostname -I` on it. Use the address on your local network, such as `192.168.1.50`. If the Shake runs without a network, try the `172.17.x.x` address, if one is listed.
-2. Open `http://rs.local/` in a browser and go to **Settings > DATACAST**.
-3. Add a stream with that IP address as the target host and `8889` as the target port, then save.
+1. On the Shake, find the address of its internal Docker network:
 
-The Shake does not need a restart. If its IP address changes later, the datacast target must be changed too, so consider reserving the address in your router.
+   ```sh
+   ip -4 addr show docker0
+   ```
+
+   It is the address after `inet`, without the `/16`, such as `172.17.0.2`. It can differ between Shakes, so use the one shown on yours.
+2. Open `http://rs.local/` in a browser and go to **Settings > DATACAST**.
+3. Add a stream with that address as the target host and `8889` as the target port, then save.
+
+The Shake does not need a restart. This address is internal to the Shake, so it keeps working if your router gives the Shake a different IP address, or if there is no network. Do not use `127.0.0.1`: the Shake's data software runs in a Docker container, where that address means the container itself.
+
+If no data arrives (see step 5), use the Shake's address on your local network instead, such as `192.168.1.50`, which `hostname -I` lists. In that case reserve the address in your router, because the datacast target must be changed whenever the address changes. Keep only one of the two entries, or every packet is sent twice.
 
 ### 5. Check that it works
 
@@ -135,7 +143,7 @@ sudo systemctl restart shakelink
 
 ## Troubleshooting
 
-**No `sample rate` line in the log.** No usable datacast is arriving. Check that the target host and port in the Shake's DATACAST settings match its current IP address and `--udp`.
+**No `sample rate` line in the log.** No usable datacast is arriving. Check that the target host in the Shake's DATACAST settings is the `docker0` address from step 4, or the Shake's current IP address if you used that instead, and that the target port matches `--udp`.
 
 **`dropping datacast: ...`** The clock is not synchronized to a network time source, so the record times could be wrong. shakelink starts accepting data once it is. If the Shake has no network time, `--no-ntp-check` keeps the data anyway, but its times may be wrong.
 
