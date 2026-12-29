@@ -1,0 +1,18 @@
+[Unit]
+Description=SeedLink v4 server for Raspberry Shake datacast
+After=network.target
+
+[Service]
+# Edit the network, station and location codes, size limit and paths.
+ExecStart=/usr/bin/python3 /opt/shakelink/shakelink.py --network AM --station RXXXX --location 00 --udp 0.0.0.0:8889 --db /opt/shakelink/data/shakelink.db --max-mb 500
+Restart=always
+RestartSec=2
+User=shakelink
+Group=shakelink
+NoNewPrivileges=yes
+ProtectSystem=full
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
